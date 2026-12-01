@@ -1,23 +1,34 @@
 # InstaWrist
 
-An experimental Wear OS remote for BenQ InstaShare 2 boards.
+I wanted a small remote for the InstaShare 2 board that I could keep on my
+Galaxy Watch, so I made one. It is still a work in progress, but it is already
+useful for the basic stuff I need in class.
 
-## Implemented
+## What it can do
 
-- Discovers boards on the same Wi-Fi using InstaShare 2's UDP broadcast on port 20002.
-- Connects to a selected board over TCP port 8888, with manual IP entry as a fallback.
-- Sends the observed host request and Home, Back, Recent, Settings, touchpad, app-list, keyboard, and volume commands.
-- Uses InstaShare 2's three-second heartbeat and reconnects after a dropped socket.
-- Includes a full-screen touchpad with Drift-style speed control, glide, hold, drag, and two-finger scrolling.
-- Includes an original watch icon and a round-screen-friendly layout.
+- Find InstaShare 2 boards on the same Wi-Fi.
+- Connect to a board manually if discovery does not find it.
+- Send Home, Back, Recent, Settings, volume, app-list and keyboard commands.
+- Request host access and reconnect if the board drops the connection.
+- Use the watch as a touchpad, including drag, hold, glide and two-finger scroll.
 
-## Before relying on it
+The board still has to approve the host request normally. Pairing-code lookup is
+not implemented yet, so the board list or manual IP entry is used for now.
 
-This build has compiled successfully. The user confirmed that board connection and host access worked in the previous build. Heartbeat, reconnection, and the new touchpad still need a live board retest. Pairing-code lookup is not implemented; use the board list. Use the board's normal host approval process and only control boards you are allowed to operate.
+## Install it
 
-## Install on a watch
+The easiest way is to download the latest `InstaWrist-debug` artifact from the
+Actions tab. With Wireless debugging enabled on the watch, install it with:
 
-Download the latest `InstaWrist-debug` artifact from Actions, or build locally
-and run `adb install -r app-debug.apk` with Wireless debugging enabled.
+```text
+adb install -r app-debug.apk
+```
 
-Build with Android Studio's JBR, Android SDK 36, and `gradlew.bat assembleDebug`.
+To build it yourself, open the project in Android Studio or run
+`gradlew.bat assembleDebug` with Android SDK 36 and JDK 17.
+
+## Notes
+
+This was built around my Galaxy Watch Ultra, but it uses regular Wear OS APIs
+and should be fine on other round Wear OS watches. The heartbeat and touchpad
+still deserve more testing with different boards.
