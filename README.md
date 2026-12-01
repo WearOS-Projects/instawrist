@@ -1,5 +1,7 @@
 # InstaWrist
 
+![InstaWrist icon](docs/icon.svg)
+
 I wanted a small remote for the InstaShare 2 board that I could keep on my
 Galaxy Watch, so I made one. It is still a work in progress, but it is already
 useful for the basic stuff I need in class.
