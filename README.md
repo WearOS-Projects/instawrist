@@ -2,9 +2,17 @@
 
 ![InstaWrist icon](docs/icon.svg)
 
-I wanted a small remote for the InstaShare 2 board that I could keep on my
-Galaxy Watch, so I made one. It is still a work in progress, but it is already
-useful for the basic stuff I need in class.
+> A small InstaShare 2 remote that lives on the watch.
+
+I wanted to control the smartboard without pulling my phone out, so I made this
+for Wear OS. It is mainly aimed at my Galaxy Watch Ultra and the boards at
+school, but the app does not use Samsung-only APIs.
+
+## Status
+
+Usable for board discovery, host approval and the main remote controls. The
+touchpad and reconnect behavior still need more testing with different board
+firmware versions.
 
 ## What it can do
 
@@ -17,6 +25,12 @@ useful for the basic stuff I need in class.
 The board still has to approve the host request normally. Pairing-code lookup is
 not implemented yet, so the board list or manual IP entry is used for now.
 
+## Requirements
+
+- Wear OS watch on the same Wi-Fi as the InstaShare 2 board
+- Android API 28 or newer
+- Wireless debugging for sideloading
+
 ## Install it
 
 The easiest way is to download the latest `InstaWrist-debug` artifact from the
@@ -26,11 +40,22 @@ Actions tab. With Wireless debugging enabled on the watch, install it with:
 adb install -r app-debug.apk
 ```
 
-To build it yourself, open the project in Android Studio or run
-`gradlew.bat assembleDebug` with Android SDK 36 and JDK 17.
+## Build it yourself
 
-## Notes
+```text
+gradlew.bat assembleDebug
+```
 
-This was built around my Galaxy Watch Ultra, but it uses regular Wear OS APIs
-and should be fine on other round Wear OS watches. The heartbeat and touchpad
-still deserve more testing with different boards.
+The project expects Android SDK 36 and JDK 17. The generated APK is in
+`build/outputs/apk/debug/`.
+
+## Limitations
+
+- Pairing-code lookup is not implemented; use discovery or enter the board IP.
+- The board still has to approve the host request normally.
+- Only control boards you are allowed to operate.
+
+## License
+
+No separate license has been added yet. If you want to reuse the code, ask
+first.
